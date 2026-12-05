@@ -31,7 +31,7 @@ push = lambda t, m, **kw: sent.append((t, m, kw)) or True
 dates = [f"d{i:04d}" for i in range(len(sig))]
 st = {}
 assert pb.check_pullbacks({"SPY": sig}, {"SPY": dates}, st, push) == 1
-assert "SPY PULLBACK IN UPTREND" in sent[-1][0] and sent[-1][2]["loud"] is True
+assert "SPY PULLBACK IN UPTREND" in sent[-1][0] and sent[-1][2]["loud"] is pb.PULLBACK_LOUD is False
 assert pb.check_pullbacks({"SPY": sig}, {"SPY": dates}, st, push) == 0, "once per signal"
 dates2 = dates + ["d9999"]
 assert pb.check_pullbacks({"SPY": ex}, {"SPY": dates2}, st, push) == 1
