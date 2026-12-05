@@ -30,6 +30,10 @@ WINDOW_END = (23, 59)
 HISTORY = ("history 2014-2026: ~11 signals/yr, 70-75% winners, "
            "avg +0.6% over ~3.5 days, worst -5%")
 KEEP_KEYS = 60
+# Kyle, Dec 5 2026: the pullback alerts are outside the crypto plan and their
+# backtest was never verified, so they go to the quiet feed. True makes them
+# loud again.
+PULLBACK_LOUD = False
 
 
 def _sma(c, i, n):
@@ -99,7 +103,7 @@ def check_pullbacks(closes_by_sym, dates_by_sym, state, push, log=print):
                           f"a close above the 5-day average, or after {MAX_HOLD} days.\n"
                           f"{HISTORY}",
                           priority="high", tags="chart_with_upwards_trend",
-                          click=f"https://robinhood.com/stocks/{sym}", loud=True)
+                          click=f"https://robinhood.com/stocks/{sym}", loud=PULLBACK_LOUD)
                 if ok is not False:
                     sent_keys.append(key)
                     sent += 1
@@ -114,7 +118,7 @@ def check_pullbacks(closes_by_sym, dates_by_sym, state, push, log=print):
                           f"{sym} {why} (close {c[i]:.2f}, {chg:+.1f}% from the "
                           f"{d[s]} signal close). Rule: exit at the next open.",
                           priority="high", tags="checkered_flag",
-                          click=f"https://robinhood.com/stocks/{sym}", loud=True)
+                          click=f"https://robinhood.com/stocks/{sym}", loud=PULLBACK_LOUD)
                 if ok is not False:
                     sent_keys.append(key)
                     sent += 1
